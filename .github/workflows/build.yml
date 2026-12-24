@@ -1,0 +1,33 @@
+name: Build Metal Sonic ROM
+
+on:
+  push:
+    branches: [ "**" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Lua and Macro Assembler AS
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lua5.3
+          git clone https://github.com
+          sudo cp asl-releases/Linux/asl /usr/local/bin/
+          sudo chmod +x /usr/local/bin/asl
+
+      - name: Build ROM
+        run: |
+          lua5.3 build.lua
+          mv s2built.bin sonic.bin
+
+      - name: Upload Playable ROM
+        uses: actions/upload-artifact@v4
+        with:
+          name: sonic
+          path: sonic.bin
