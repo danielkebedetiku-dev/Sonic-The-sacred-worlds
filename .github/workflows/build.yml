@@ -13,14 +13,28 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Lua
+      - name: Install Macro Assembler AS
         run: |
-          sudo apt-get update
-          sudo apt-get install -y lua5.3
+          HOST="john.ccac.rwth-aachen.de:8000"
+          FILE="ftp/as/source/c_version/asl-current.tar.gz"
+          wget "http://${HOST}/${FILE}"
+          tar -xzf asl-current.tar.gz
+          cd asl-current
+          cp Makefile.def-samples/Makefile.def-x86_64-unknown-linux Makefile.def
+          make asl
+          sudo cp asl /usr/local/bin/
+
+      - name: Fix old s2.constants.asm for modern asl
+        run: |
+          sed -i 's/^\tif \* > 0/; if \* > 0/' s2.constants.asm
+          sed -i 's/^\t\tfatal "The RAM/; fatal "The RAM/' s2.constants.asm
+          sed -i 's/^\tendif/; endif/' s2.constants.asm
+          echo -e "\n\tdephase" >> s2.constants.asm
 
       - name: Build ROM
         run: |
-          lua5.3 build.lua
+          chmod +x build.sh
+          ./build.sh
           mv s2built.bin sonic.bin
 
       - name: Upload Playable ROM
