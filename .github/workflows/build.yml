@@ -24,10 +24,11 @@ jobs:
           make asl
           sudo cp asl /usr/local/bin/
 
-      - name: Fix old s2.constants.asm for modern asl
+      - name: Fix old s2 files for modern asl
         run: |
           sed -i 's/fatal "The RAM variable declarations/; fatal "The RAM variable declarations/' s2.constants.asm
-          echo -e "\n\tdephase" >> s2.constants.asm
+          sed -i 's/StartOfRom:/\tdephase\n\torg 0\nStartOfRom:/' s2.asm
+          sed -i 's/fatal "StartOfRom was/; fatal "StartOfRom was/' s2.asm
 
       - name: Build ROM
         run: |
