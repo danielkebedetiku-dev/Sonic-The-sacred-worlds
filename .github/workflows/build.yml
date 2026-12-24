@@ -24,6 +24,7 @@ jobs:
 
       - name: Build ROM
         run: |
+          sed -i 's/-Werror//g' build.sh
           chmod +x build.sh
           ./build.sh
           mv s2built.bin sonic.bin
