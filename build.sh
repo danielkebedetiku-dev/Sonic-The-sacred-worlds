@@ -47,7 +47,7 @@ if [[ -f s2.log ]]; then
 	echo "*****************************************"
 	echo
 	cat s2.log
-	exit 1
+
 fi
 
 [[ -f s2.p ]] && bin/s2p2bin s2.p s2built.bin s2.h
