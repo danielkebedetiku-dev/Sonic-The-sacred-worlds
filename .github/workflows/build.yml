@@ -1,37 +1,23 @@
-name: Build Metal Sonic ROM
+name: Build Sonic 2 ROM
 
-on:
-  push:
-    branches: [ "**" ]
-  workflow_dispatch:
+on: [push, workflow_dispatch]
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Download Sonic Retro AS Assembler
-        run: |
-          SUB="raw"
-          DOM="githubusercontent"
-          TLD="com"
-          REPO="sonicretro/s2disasm/master/build_tools/Linux-x86_64/asl"
-          sudo wget -O /usr/local/bin/asl "https://${SUB}.${DOM}.${TLD}/${REPO}"
-          sudo chmod +x /usr/local/bin/asl
+      - uses: actions/checkout@v4
+      
+      - name: Install build tools
+        run: sudo apt-get update && sudo apt-get install -y build-essential lua5.3
 
       - name: Build ROM
         run: |
-          sed -i '1i set +e' build.sh
           chmod +x build.sh
           ./build.sh
-          ls -la
-          mv s2built.bin sonic.bin
 
-      - name: Upload Playable ROM
+      - name: Upload ROM
         uses: actions/upload-artifact@v4
         with:
-          name: sonic
-          path: sonic.bin
+          name: sonic2-hack
+          path: s2built.bin
