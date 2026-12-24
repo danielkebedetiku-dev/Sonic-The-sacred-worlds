@@ -13,21 +13,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install 32-bit compiler and Macro Assembler AS
+      - name: Download Sonic Retro AS Assembler
         run: |
-          sudo dpkg --add-architecture i386
-          sudo apt-get update
-          sudo apt-get install -y gcc-multilib g++-multilib
-          HOST="john.ccac.rwth-aachen.de:8000"
-          FILE="ftp/as/source/c_version/asl-current.tar.gz"
-          wget "http://${HOST}/${FILE}"
-          tar -xzf asl-current.tar.gz
-          cd asl-current
-          cp Makefile.def-samples/Makefile.def-x86_64-unknown-linux Makefile.def
-          sed -i 's/CFLAGS = /CFLAGS = -m32 /g' Makefile.def
-          sed -i 's/LDFLAGS = /LDFLAGS = -m32 /g' Makefile.def
-          make asl
-          sudo cp asl /usr/local/bin/
+          HOST="https://githubusercontent.com"
+          PATH_TO_ASL="sonicretro/s2disasm/master/build_tools/Linux-x86_64/asl"
+          sudo wget -O /usr/local/bin/asl "https://${HOST}/${PATH_TO_ASL}"
+          sudo chmod +x /usr/local/bin/asl
 
       - name: Build ROM
         run: |
