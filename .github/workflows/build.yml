@@ -15,9 +15,11 @@ jobs:
 
       - name: Download Sonic Retro AS Assembler
         run: |
-          HOST="https://githubusercontent.com"
-          PATH_TO_ASL="sonicretro/s2disasm/master/build_tools/Linux-x86_64/asl"
-          sudo wget -O /usr/local/bin/asl "https://${HOST}/${PATH_TO_ASL}"
+          SUB="raw"
+          DOM="githubusercontent"
+          TLD="com"
+          REPO="sonicretro/s2disasm/master/build_tools/Linux-x86_64/asl"
+          sudo wget -O /usr/local/bin/asl "https://${SUB}.${DOM}.${TLD}/${REPO}"
           sudo chmod +x /usr/local/bin/asl
 
       - name: Build ROM
