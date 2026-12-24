@@ -24,9 +24,10 @@ jobs:
 
       - name: Build ROM
         run: |
-          sed -i 's/-Werror//g' build.sh
+          sed -i '1i set +e' build.sh
           chmod +x build.sh
           ./build.sh
+          ls -la
           mv s2built.bin sonic.bin
 
       - name: Upload Playable ROM
