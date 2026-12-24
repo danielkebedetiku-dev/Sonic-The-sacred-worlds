@@ -26,9 +26,7 @@ jobs:
 
       - name: Fix old s2.constants.asm for modern asl
         run: |
-          sed -i 's/^\tif \* > 0/; if \* > 0/' s2.constants.asm
-          sed -i 's/^\t\tfatal "The RAM/; fatal "The RAM/' s2.constants.asm
-          sed -i 's/^\tendif/; endif/' s2.constants.asm
+          sed -i 's/fatal "The RAM variable declarations/; fatal "The RAM variable declarations/' s2.constants.asm
           echo -e "\n\tdephase" >> s2.constants.asm
 
       - name: Build ROM
