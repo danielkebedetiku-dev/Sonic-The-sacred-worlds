@@ -11,12 +11,11 @@ jobs:
       - name: Install build tools and AS assembler
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential wget
-          wget http://rwth-aachen.de
-          tar -xzf asl-current.tar.gz
-          cd asl-current
+          sudo apt-get install -y build-essential git
+          git clone --depth 1 -b upstream https://github.com /tmp/asl
+          cd /tmp/asl
           cp Makefile.def-samples/Makefile.def-x86_64-unknown-linux Makefile.def
-          make
+          make -j4
           sudo make install
 
       - name: Build ROM
