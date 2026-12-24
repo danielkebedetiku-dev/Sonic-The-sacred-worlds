@@ -22,8 +22,8 @@ jobs:
           sudo apt-get install -y build-essential
           cd asl-source
           cp Makefile.def-samples/Makefile.def-x86_64-unknown-linux Makefile.def
-          make -j4
-          sudo make install
+          make -j4 binaries
+          sudo make install_binaries
           cd ..
           rm -rf asl-source
 
@@ -37,4 +37,3 @@ jobs:
         with:
           name: sonic2-hack
           path: s2built.bin
-
