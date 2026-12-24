@@ -15,8 +15,10 @@ jobs:
 
       - name: Install Compatible AS Assembler
         run: |
-          REPO="https://github.com"
-          git clone --branch asl-current-142-bld83 --depth 1 "$REPO" asl-src
+          DOMAIN="github.com"
+          USER="flamewing"
+          PROJ="asl-releases"
+          git clone --branch asl-current-142-bld83 --depth 1 "https://${DOMAIN}/${USER}/${PROJ}.git" asl-src
           cd asl-src
           cp Makefile.def-samples/Makefile.def-x86_64-unknown-linux Makefile.def
           sed -i 's/CFLAGS = /CFLAGS = -fcommon /' Makefile.def
