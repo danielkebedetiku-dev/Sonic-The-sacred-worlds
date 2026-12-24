@@ -6,17 +6,26 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout Sonic 2 repo
+        uses: actions/checkout@v4
+
+      - name: Checkout AS assembler
+        uses: actions/checkout@v4
+        with:
+          repository: Macroassembler-AS/asl-releases
+          ref: upstream
+          path: asl-source
       
       - name: Install build tools and AS assembler
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential git
-          git clone --depth 1 -b upstream https://github.com /tmp/asl
-          cd /tmp/asl
+          sudo apt-get install -y build-essential
+          cd asl-source
           cp Makefile.def-samples/Makefile.def-x86_64-unknown-linux Makefile.def
           make -j4
           sudo make install
+          cd ..
+          rm -rf asl-source
 
       - name: Build ROM
         run: |
@@ -28,3 +37,4 @@ jobs:
         with:
           name: sonic2-hack
           path: s2built.bin
+
