@@ -13,22 +13,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Macro Assembler AS
+      - name: Install Compatible AS Assembler
         run: |
           HOST="john.ccac.rwth-aachen.de:8000"
-          FILE="ftp/as/source/c_version/asl-current.tar.gz"
+          FILE="ftp/as/source/c_version/asl-142-bld105.tar.gz"
           wget "http://${HOST}/${FILE}"
-          tar -xzf asl-current.tar.gz
-          cd asl-current
+          tar -xzf asl-142-bld105.tar.gz
+          cd asl-142-bld105
           cp Makefile.def-samples/Makefile.def-x86_64-unknown-linux Makefile.def
+          sed -i 's/CFLAGS = /CFLAGS = -fcommon /' Makefile.def
           make asl
           sudo cp asl /usr/local/bin/
-
-      - name: Fix old s2 files for modern asl
-        run: |
-          sed -i 's/fatal "The RAM variable declarations/; fatal "The RAM variable declarations/' s2.constants.asm
-          sed -i 's/StartOfRom:/\tdephase\n\torg 0\nStartOfRom:/' s2.asm
-          sed -i 's/fatal "StartOfRom was/; fatal "StartOfRom was/' s2.asm
 
       - name: Build ROM
         run: |
