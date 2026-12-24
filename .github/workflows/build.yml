@@ -20,7 +20,7 @@ jobs:
           PROJ="asl-releases"
           git clone "https://${DOMAIN}/${USER}/${PROJ}.git" asl-src
           cd asl-src
-          git checkout $(git rev-list --max-parents=0 HEAD)
+          git checkout $(git rev-list --reverse HEAD | sed -n '2p')
           cp Makefile.def-samples/Makefile.def-x86_64-unknown-linux Makefile.def
           sed -i 's/CFLAGS = /CFLAGS = -fcommon /' Makefile.def
           make asl
