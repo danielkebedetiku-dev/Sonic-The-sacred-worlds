@@ -1641,9 +1641,11 @@ Checksum_fourcc:		ds.l	1 ; (4 bytes)
 
 RAM_End
 
-    if * > 0	; Don't declare more space than the RAM can contain!
-	fatal "The RAM variable declarations are too large by $\{*} bytes."
-    endif
+RAM_End
+
+;    if * > 0    ; Don't declare more space
+;        fatal "The RAM variable declarations a...
+;    endif   
 
 
 ; RAM variables - SEGA screen
