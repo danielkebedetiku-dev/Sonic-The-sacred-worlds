@@ -18,8 +18,9 @@ jobs:
           DOMAIN="github.com"
           USER="flamewing"
           PROJ="asl-releases"
-          git clone --branch asl-current-142-bld83 --depth 1 "https://${DOMAIN}/${USER}/${PROJ}.git" asl-src
+          git clone "https://${DOMAIN}/${USER}/${PROJ}.git" asl-src
           cd asl-src
+          git checkout $(git rev-list --max-parents=0 HEAD)
           cp Makefile.def-samples/Makefile.def-x86_64-unknown-linux Makefile.def
           sed -i 's/CFLAGS = /CFLAGS = -fcommon /' Makefile.def
           make asl
