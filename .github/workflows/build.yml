@@ -8,29 +8,26 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    container:
-      image: i386/debian:bookworm
 
     steps:
-      - name: Install build dependencies
-        run: |
-          apt-get update
-          apt-get install -y git build-essential wget ca-certificates
-
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Macro Assembler AS (32-bit)
+      - name: Install 32-bit compiler and Macro Assembler AS
         run: |
+          sudo dpkg --add-architecture i386
+          sudo apt-get update
+          sudo apt-get install -y gcc-multilib g++-multilib
           HOST="john.ccac.rwth-aachen.de:8000"
           FILE="ftp/as/source/c_version/asl-current.tar.gz"
           wget "http://${HOST}/${FILE}"
           tar -xzf asl-current.tar.gz
           cd asl-current
           cp Makefile.def-samples/Makefile.def-x86_64-unknown-linux Makefile.def
-          sed -i 's/-m64/-m32/g' Makefile.def
+          sed -i 's/CFLAGS = /CFLAGS = -m32 /g' Makefile.def
+          sed -i 's/LDFLAGS = /LDFLAGS = -m32 /g' Makefile.def
           make asl
-          cp asl /usr/local/bin/
+          sudo cp asl /usr/local/bin/
 
       - name: Build ROM
         run: |
