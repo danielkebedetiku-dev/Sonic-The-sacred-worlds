@@ -13,13 +13,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Lua and Macro Assembler AS
+      - name: Install Lua
         run: |
           sudo apt-get update
           sudo apt-get install -y lua5.3
-          git clone https://github.com
-          sudo cp asl-releases/Linux/asl /usr/local/bin/
-          sudo chmod +x /usr/local/bin/asl
 
       - name: Build ROM
         run: |
