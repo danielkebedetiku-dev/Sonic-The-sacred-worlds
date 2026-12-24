@@ -13,10 +13,23 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install AS Assembler
+      - name: Install Macro Assembler AS
         run: |
-          sudo apt-get update
-          sudo apt-get install -y asl
+          HOST="john.ccac.rwth-aachen.de:8000"
+          FILE="ftp/as/source/c_version/asl-current.tar.gz"
+          wget "http://${HOST}/${FILE}"
+          tar -xzf asl-current.tar.gz
+          cd asl-current
+          cp Makefile.def-samples/Makefile.def-x86_64-unknown-linux Makefile.def
+          make asl
+          sudo cp asl /usr/local/bin/
+
+      - name: Fix phase to org for modern asl
+        run: |
+          sed -i 's/\tphase /\torg /g' s2.constants.asm
+          sed -i 's/\tdephase//g' s2.constants.asm
+          sed -i 's/fatal "The RAM variable declarations/; fatal "The RAM variable declarations/' s2.constants.asm
+          sed -i 's/StartOfRom:/\torg 0\nStartOfRom:/' s2.asm
 
       - name: Build ROM
         run: |
