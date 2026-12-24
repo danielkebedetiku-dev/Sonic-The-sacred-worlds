@@ -8,28 +8,28 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    container:
+      image: i386/ubuntu:20.04
 
     steps:
+      - name: Install build dependencies
+        run: |
+          apt-get update
+          apt-get install -y git build-essential wget ca-certificates
+
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Macro Assembler AS
+      - name: Install Macro Assembler AS (32-bit)
         run: |
           HOST="john.ccac.rwth-aachen.de:8000"
           FILE="ftp/as/source/c_version/asl-current.tar.gz"
           wget "http://${HOST}/${FILE}"
           tar -xzf asl-current.tar.gz
           cd asl-current
-          cp Makefile.def-samples/Makefile.def-x86_64-unknown-linux Makefile.def
+          cp Makefile.def-samples/Makefile.def-x86-unknown-linux Makefile.def
           make asl
-          sudo cp asl /usr/local/bin/
-
-      - name: Fix old s2 macros and constants for modern asl
-        run: |
-          sed -i 's/fatal "The RAM variable declarations/; fatal "The RAM variable declarations/' s2.constants.asm
-          sed -i 's/org macro address/org macro address\n\tdephase/' s2.macros.asm
-          sed -i 's/error "too much stuff before org/; error "too much stuff before org/' s2.macros.asm
-          sed -i 's/fatal "StartOfRom was/; fatal "StartOfRom was/' s2.asm
+          cp asl /usr/local/bin/
 
       - name: Build ROM
         run: |
